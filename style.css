@@ -1,0 +1,31 @@
+:root { color-scheme: light dark; --bg:#f6f5f2; --card:#fff; --text:#1b1b1f; --muted:#66666e; --accent:#4b3fd1; --line:#dddbd5; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121216; --card:#1c1c22; --text:#eeeef2; --muted:#9a9aa6; --accent:#8b80ff; --line:#2e2e37; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, "Malgun Gothic", sans-serif; }
+main { max-width:560px; margin:0 auto; padding:16px 16px 240px; }
+header, .row { display:flex; gap:8px; align-items:center; }
+header, .between { justify-content:space-between; }
+.center { justify-content:center; }
+h1 { font-size:1.25rem; } h2 { font-size:1rem; margin:0 0 8px; }
+section, details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+input, select, button { font:inherit; color:inherit; border-radius:8px; border:1px solid var(--line); background:var(--bg); padding:10px 12px; min-height:44px; }
+input, select { width:100%; min-width:0; }
+button { background:var(--accent); border-color:var(--accent); color:#fff; cursor:pointer; white-space:nowrap; }
+button.ghost { background:transparent; border-color:var(--line); color:var(--text); }
+a { color:var(--accent); }
+code { display:block; background:var(--bg); padding:8px; border-radius:6px; word-break:break-all; user-select:all; }
+label { display:block; margin:8px 0 4px; }
+#loginForm button { width:100%; margin-top:10px; }
+ul { list-style:none; margin:0; padding:0; }
+li { overflow-wrap:anywhere; }
+#setup ol li { margin-bottom:8px; }
+.item { width:100%; display:flex; gap:10px; align-items:center; text-align:left; white-space:normal; background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; color:var(--text); padding:8px 0; }
+.item img, #cover { width:44px; height:44px; border-radius:4px; }
+.muted { color:var(--muted); font-size:.85rem; display:block; margin:4px 0 0; }
+#status:not(:empty) { border:1px solid var(--accent); border-radius:8px; padding:10px; }
+footer { position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+footer > * { max-width:528px; margin-left:auto; margin-right:auto; }
+.now { display:flex; gap:10px; align-items:center; }
+#seek { display:block; padding:0; min-height:28px; }
+.credit { text-align:center; }
