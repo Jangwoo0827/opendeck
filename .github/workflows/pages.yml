@@ -1,0 +1,47 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - name: Build site
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir _site
+          cp *.html *.css *.js _site/
+          # 이 파일은 공개 사이트에 포함된다. 키에는 웹사이트·API 제한이 필요하다.
+          python3 - <<'PY'
+          import json, os, re
+          key = os.environ.get('YOUTUBE_API_KEY', '').strip()
+          if key and not re.fullmatch(r'[0-9A-Za-z_-]+', key):
+              raise SystemExit('YOUTUBE_API_KEY 형식이 올바르지 않습니다.')
+          if not key:
+              print('::warning::YOUTUBE_API_KEY가 없어 사용자가 키를 직접 입력해야 합니다.')
+          with open('_site/config.js', 'w') as f:
+              f.write('window.OPENDECK_YOUTUBE_KEY = ' + json.dumps(key) + ';\n')
+          PY
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

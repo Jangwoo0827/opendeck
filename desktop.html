@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDeck - PC 버전으로 열기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>PC 버전으로 열기</h1></header>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section>
+    <h2>1. 데스크톱 모드 켜기</h2>
+    <p>웹사이트가 대신 켤 수는 없어서 브라우저에서 직접 켜야 합니다.</p>
+    <ul>
+      <li><b>Android:</b> 브라우저 메뉴에서 "PC 버전" 또는 "데스크톱 사이트"를 켭니다.</li>
+      <li><b>iPhone Safari:</b> 주소창의 페이지 메뉴에서 "데스크탑 웹 사이트 요청"을 누릅니다.</li>
+    </ul>
+    <p class="muted">메뉴 이름과 위치는 브라우저와 버전에 따라 다르며, 메뉴가 없는 브라우저도 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>2. Spotify 웹 플레이어 열기</h2>
+    <p><a class="button" href="https://open.spotify.com/">open.spotify.com 열기</a></p>
+    <p><button id="copy" type="button" class="ghost">주소 복사</button></p>
+    <p class="muted">데스크톱 모드는 탭마다 적용될 수 있습니다. 열린 Spotify 화면에서 다시 켜 주세요.</p>
+  </section>
+
+  <section id="chromeBox" hidden>
+    <h2>그래도 막힌다면</h2>
+    <p><a class="button" href="intent://open.spotify.com/#Intent;scheme=https;package=com.android.chrome;end">Chrome으로 열기</a></p>
+    <p class="muted">Chrome이 설치되어 있어야 하며, 일부 브라우저에서는 이 버튼이 동작하지 않습니다.</p>
+  </section>
+
+  <p class="muted">로그인은 Spotify 사이트에서만 하세요. 이 페이지는 계정 정보를 받지 않으며 Spotify와 관련 없는 개인 프로젝트입니다.</p>
+  <p><a href="./">Premium용 컨트롤러로 가기</a></p>
+</main>
+
+<script>
+  const status = document.getElementById('status');
+  document.getElementById('chromeBox').hidden = !/Android/i.test(navigator.userAgent);
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('https://open.spotify.com/');
+      status.textContent = '주소를 복사했습니다.';
+    } catch {
+      status.textContent = '복사할 수 없습니다. 직접 입력해 주세요: https://open.spotify.com/';
+    }
+  });
+</script>
+</body>
+</html>
